@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# Test the plugin against the oldest Necto that Package.swift accepts. A plain `swift test`
+# resolves the newest one, so nothing else covers the minimum.
+#
+# Usage:
+#   script/check-necto-minimum
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+# The requirement is a range "a.b.c"..<"x.y.z", as in script/check-necto-latest.
+line=$(command grep -E 'toss/necto.git"' "$root/Package.swift" || true)
+[[ $line =~ \"([0-9]+\.[0-9]+\.[0-9]+)\"\.\.\<\"[0-9]+\.[0-9]+\.[0-9]+\" ]] || { echo "could not read the declared Necto range"; exit 2; }
+minimum="${BASH_REMATCH[1]}"
+echo "minimum necto: $minimum"
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+# Fixtures/ is read by the tests through their source path.
+rsync -a "$root/Sources" "$root/Tests" "$root/Fixtures" "$root/Package.swift" "$work/"
+sed -i '' -E "s#(toss/necto.git\", )\"[0-9.]+\"\.\.<\"[0-9.]+\"#\1exact: \"$minimum\"#" "$work/Package.swift"
+cd "$work"
+swift package resolve
+# Proof that the tests run against the minimum, not whatever else could resolve.
+resolved=$(node -p 'JSON.parse(require("fs").readFileSync("Package.resolved")).pins.find((pin) => pin.identity === "necto").state.version')
+[ "$resolved" = "$minimum" ] || { echo "resolved Necto $resolved, wanted $minimum"; exit 2; }
+swift test
+echo "OK: the tests pass against Necto $minimum, the minimum"

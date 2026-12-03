@@ -24,6 +24,7 @@ The holder is the one in [LICENSE](LICENSE). Never copy Necto's own holder.
 | --- | --- |
 | Everything CI runs | `script/ci` |
 | Swift tests | `swift test` |
+| Swift tests against the oldest accepted Necto | `script/check-necto-minimum` |
 | Panel tests | `cd Panel && npx vitest run` |
 | Panel typecheck | `cd Panel && npx tsc --noEmit` |
 | Rebuild and embed the panel | `script/build-panel` |

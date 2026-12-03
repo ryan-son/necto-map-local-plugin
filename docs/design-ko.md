@@ -407,8 +407,12 @@ Cookie·Set-Cookie 헤더, 또는 token·secret·password·api key·session 같�
   않게 됐기 때문이에요. 마이너 사이에 SDK 소스 API가 바뀌어 왔으므로 범위는 아직 확인하지
   않은 다음 마이너에서 닫고, `exact:`는 앱 자신의 Necto 의존성과 충돌해요. 0.3.0이 범위에
   드는 이유는 iOS SDK 소스와 와이어 프로토콜이 0.2.2 그대로 `SDK/` 아래로 옮겨졌을 뿐이기
-  때문이에요. manifest의 origin 검증만 엄격해졌고, 패널은 `self`를 선언해요.
-  `Package.resolved`는 최소 버전에 두어 CI의 `swift test`가 그것을 검사하고, 예제 앱은
-  받아들이는 가장 새 버전을 고정해 `script/verify-controls`가 아카이브해요. 매주 도는
+  때문이에요. manifest의 origin 검증만 엄격해졌고, 패널은 `self`를 선언해요. 0.3.1과
+  0.3.2는 와이어 프로토콜 버전이 1로 같고 iOS 캡처 플러그인과 네트워크 플러그인도 그대로예요. SDK는
+  Necto 호스트의 설치 ID(선택 값)를 더하고, 문자열 길이를 유니코드 코드 포인트로 세고,
+  iOS가 일시 중단된 앱의 소켓을 가져간 뒤 리스너를 다시 만들어요. `@necto/bridge` 0.3.2는
+  타입만 더해서 빌드한 패널이 같아요. `Package.resolved`는 커밋하지 않으므로 CI의
+  `swift test`는 앱처럼 받아들이는 가장 새 버전을 쓰고, 최소 버전은
+  `script/check-necto-minimum`이 테스트해요. 예제 앱은 받아들이는 가장 새 버전을 고정해 `script/verify-controls`가 아카이브해요. 매주 도는
   `script/check-necto-latest`가 최신 Necto 태그와 그 `@necto/bridge`로 테스트하고, 맞춘
   릴리스가 필요하면 알려요.
