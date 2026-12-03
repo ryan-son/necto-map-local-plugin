@@ -474,8 +474,13 @@ nonzero: malformed input is `INVALID_INPUT`, a missing rule or response is
   the range is closed at the next minor not yet checked, and `exact:` would conflict with
   the app's own Necto dependency. 0.3.0 is in the range because its iOS SDK sources and
   wire protocol are those of 0.2.2, moved under `SDK/`; only manifest origin validation
-  became stricter, and the panel declares `self`. `Package.resolved` stays on the minimum,
-  so `swift test` in CI covers it, while the example apps pin the newest accepted version,
-  which `script/verify-controls` archives. The weekly `script/check-necto-latest` job tests
-  the latest Necto tag and its `@necto/bridge`, and says when a matching release is
-  needed.
+  became stricter, and the panel declares `self`. 0.3.1 and 0.3.2 keep wire protocol version 1
+  and leave the iOS capture and network plugins unchanged. In the SDK they add an optional
+  installation ID of the Necto host, count string lengths in Unicode code points, and
+  rebuild the listener after iOS takes a suspended app's sockets. `@necto/bridge` 0.3.2
+  adds only types, so the built panel is the same. `Package.resolved` is not committed, so
+  `swift test` in CI resolves the newest accepted version, as an app does, and
+  `script/check-necto-minimum` tests the minimum. The example apps pin the newest accepted
+  version, which `script/verify-controls` archives. The weekly `script/check-necto-latest`
+  job tests the latest Necto tag and its `@necto/bridge`, and says when a matching release
+  is needed.
