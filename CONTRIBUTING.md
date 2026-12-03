@@ -67,7 +67,8 @@ device or simulator), and steps to reproduce. Report a vulnerability privately, 
    - The panel's tests pass and the panel builds (`script/build-panel`). Then `script/ci`
      checks that the committed `EmbeddedPanel.swift` is unchanged by that build, so
      running `script/build-panel` alone rewrites the file and does not check it.
-   - `swift test` passes.
+   - `swift test` passes, and passes again against the oldest Necto that `Package.swift`
+     accepts (`script/check-necto-minimum`).
    - The check scripts themselves pass their tests against fake apps and repositories
      (`script/test-verify-release`).
    - The example apps are archived, and each archive passes or fails
@@ -100,7 +101,8 @@ inside the Swift module".
 library, and Swift Package Manager (SwiftPM) ignores a dependency's `Package.resolved`. An
 app resolves `necto` from the range in `Package.swift`, even if this repository committed a
 `Package.resolved`. It does not fetch `swift-clocks` at all, because only the tests use it. Without a committed file, `swift test` here
-resolves the same way an app does, so CI tests what apps get. The weekly
+resolves the same way an app does, so CI tests what apps get. `script/check-necto-minimum` also
+tests the oldest accepted Necto, which nothing else would resolve. The weekly
 `script/check-necto-latest` job covers Necto releases beyond the declared range.
 
 The panel is different: `Panel/package-lock.json` is committed, and `npm ci` installs from
