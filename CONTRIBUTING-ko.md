@@ -63,7 +63,8 @@ Necto 버전, 플러그인 버전, 앱 연결 방식(USB 실기기 또는 시뮬
    - 패널 테스트를 돌리고 패널을 빌드해요(`script/build-panel`). 그다음 `script/ci`가 그
      빌드로 커밋된 `EmbeddedPanel.swift`가 바뀌지 않았는지 확인해요. 그래서 `script/build-panel`만
      돌리면 파일을 다시 쓸 뿐 확인하지는 않아요.
-   - `swift test`를 돌려요.
+   - `swift test`를 돌리고, `Package.swift`가 받아들이는 가장 오래된 Necto로 한 번 더 돌려요
+     (`script/check-necto-minimum`).
    - 검사 스크립트 자체를 가짜 앱과 가짜 저장소로 테스트해요(`script/test-verify-release`).
    - 예제 앱을 아카이브하고, 각 아카이브가 예상대로 `script/verify-release`를 통과하거나
      실패하는지 확인해요. 이것으로 Release 빌드에 플러그인 흔적이 없음을 증명해요
@@ -95,7 +96,8 @@ Necto의 디바이스 플러그인 템플릿처럼 `Package.resolved`는 커밋�
 무시해요. 그래서 이 저장소가 `Package.resolved`를 커밋하더라도, 앱은 `Package.swift`의 범위로
 `necto`의 버전을 정해요. `swift-clocks`는 테스트만 쓰므로 앱은 아예 받지 않아요. `Package.resolved`를 커밋하지 않으면 여기서 돌리는
 `swift test`도 앱과 같은 방식으로 의존성 버전을 정해요. 그래서 CI는 앱이 실제로 받는 버전
-조합을 테스트해요. 선언한 범위 밖의 Necto 릴리스는 매주 도는 `script/check-necto-latest`가
+조합을 테스트해요. 다른 곳에서는 쓰이지 않는, 받아들이는 가장 오래된 Necto는
+`script/check-necto-minimum`이 테스트해요. 선언한 범위 밖의 Necto 릴리스는 매주 도는 `script/check-necto-latest`가
 확인해요.
 
 패널은 달라요. `Panel/package-lock.json`은 커밋하고 `npm ci`로 그대로 설치해요. 빌드한 패널은

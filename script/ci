@@ -27,6 +27,9 @@ git diff --exit-code -- Sources/NectoMapLocalPlugin/EmbeddedPanel.swift || {
 echo "==> swift test"
 swift test
 
+echo "==> swift test on the minimum Necto"
+script/check-necto-minimum
+
 echo "==> release verification"
 script/test-verify-release
 
